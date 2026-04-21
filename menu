@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منيو الكافتيريا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brown-dark:   #4a2c1a;
+      --brown-mid:    #7a4628;
+      --brown-light:  #b07545;
+      --cream:        #fdf6ec;
+      --beige:        #f0e0c8;
+      --beige-dark:   #e0c9a8;
+      --accent:       #c9813a;
+      --text-dark:    #2e1a0e;
+      --text-mid:     #5c3d1e;
+      --shadow:       rgba(74,44,26,0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(176,117,69,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(201,129,58,0.07) 0%, transparent 50%);
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 60%, var(--brown-light) 100%);
+      padding: 36px 20px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 18px,
+        rgba(255,255,255,0.03) 18px,
+        rgba(255,255,255,0.03) 36px
+      );
+    }
+    .header-icon {
+      font-size: 52px;
+      display: block;
+      margin-bottom: 6px;
+      position: relative;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+    @keyframes floatIcon {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+    header h1 {
+      font-size: clamp(28px, 7vw, 42px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+      position: relative;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    header p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      margin-top: 6px;
+      position: relative;
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* ── Category Section ── */
+    .category {
+      margin-bottom: 28px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .category:nth-child(1) { animation-delay: 0.05s; }
+    .category:nth-child(2) { animation-delay: 0.12s; }
+    .category:nth-child(3) { animation-delay: 0.19s; }
+    .category:nth-child(4) { animation-delay: 0.26s; }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, var(--brown-mid), var(--brown-light));
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 18px 18px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px var(--shadow);
+    }
+    .category-header .cat-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .items-card {
+      background: #fff;
+      border-radius: 0 0 18px 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px var(--shadow);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--beige);
+      transition: background 0.18s;
+      gap: 10px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover { background: var(--cream); }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-mid);
+      flex: 1;
+    }
+    .item-dot {
+      flex: 1;
+      height: 1px;
+      border-top: 2px dotted var(--beige-dark);
+      margin: 0 8px;
+    }
+    .item-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      background: var(--beige);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .item-price span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown-mid);
+    }
+
+    /* ── Special note item ── */
+    .item-special .item-name { color: var(--brown-mid); font-style: italic; }
+    .item-special .item-price { background: #ffecd9; color: var(--brown-mid); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: var(--brown-mid);
+      font-size: 13px;
+      padding: 20px;
+      opacity: 0.7;
+    }
+    footer strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="header-icon">☕</span>
+  <h1>منيو الكافتيريا</h1>
+  <p>أهلاً بك • كل ما تحتاجه في مكان واحد</p>
+</header>
+
+<main>
+
+  <!-- مشروبات -->
+  <section class="category">
+    <div class="category-header">
+      <span class="cat-icon">🥤</span>
+      مشروبات
+    </div>
+    <div class="items-card">
+      <div class="menu-item"><span class="item-name">في كولا</span><span class="item-dot"></span><span class="item-price">17 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">مياه</span><span class="item-dot"></span><span class="item-price">7 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">شاي</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">أعشاب</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">نسكافيه عادي</span><span class="item-dot"></span><span class="item-price">12 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">نسكافيه بلاك</span><span class="item-dot"></span><span class="item-price">8 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">نسكافيه ريتش / جولد</span><span class="item-dot"></span><span class="item-price">17 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">بونجورنو فليفرز</span><span class="item-dot"></span><span class="item-price">17 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">تويست</span><span class="item-dot"></span><span class="item-price">15 <span>جنيه</span></span></div>
+    </div>
+  </section>
+
+  <!-- سناكس -->
+  <section class="category">
+    <div class="category-header">
+      <span class="cat-icon">🍜</span>
+      سناكس
+    </div>
+    <div class="items-card">
+      <div class="menu-item"><span class="item-name">إندومي</span><span class="item-dot"></span><span class="item-price">18 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">دريتس</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">بيكرولز</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+    </div>
+  </section>
+
+  <!-- بسكويت وشوكولاتة -->
+  <section class="category">
+    <div class="category-header">
+      <span class="cat-icon">🍪</span>
+      بسكويت وشوكولاتة
+    </div>
+    <div class="items-card">
+      <div class="menu-item"><span class="item-name">مولتو ماجنم</span><span class="item-dot"></span><span class="item-price">15 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">مولتو عادي</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">فرسكا كبير</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">ماكفيتيز شوكولاتة</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">ماكفيتيز شوفان</span><span class="item-dot"></span><span class="item-price">8 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">كوكو لافرز</span><span class="item-dot"></span><span class="item-price">8 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">هالي</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">كادبري ستيكس</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">هوهوز</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">توينكز</span><span class="item-dot"></span><span class="item-price">6 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">مورو</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item"><span class="item-name">ماندولين ويفر</span><span class="item-dot"></span><span class="item-price">10 <span>جنيه</span></span></div>
+      <div class="menu-item item-special"><span class="item-name">أي بسكويت آخر</span><span class="item-dot"></span><span class="item-price">6 <span>جنيه</span></span></div>
+      <div class="menu-item item-special"><span class="item-name">أي شوكولاتة أخرى</span><span class="item-dot"></span><span class="item-price">6 <span>جنيه</span></span></div>
+    </div>
+  </section>
+
+  <!-- إضافات -->
+  <section class="category">
+    <div class="category-header">
+      <span class="cat-icon">➕</span>
+      إضافات
+    </div>
+    <div class="items-card">
+      <div class="menu-item item-special">
+        <span class="item-name">أي حاجة من بره تتحضر</span>
+        <span class="item-dot"></span>
+        <span class="item-price">+5 <span>جنيه</span></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>☕ الكافتيريا</strong> — متاح طوال اليوم
+</footer>
+
+</body>
+</html>
